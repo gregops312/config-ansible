@@ -1,6 +1,6 @@
 inventory
 inventory.yaml
 .vagrant/
-venv/
+.venv/
 *.log
 *.iso

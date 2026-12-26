@@ -26,6 +26,7 @@
 - name: "Install : community edition"
   ansible.builtin.apt:
     update_cache: true
+    state: present
     name:
       - containerd.io
       - docker-buildx-plugin

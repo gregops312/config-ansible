@@ -1,8 +1,24 @@
 ---
+##
+## Remove
+##
+- name: "Apt : remove"
+  ansible.builtin.apt:
+    name: "{{ apt_remove }}"
+    state: absent
+    purge: true
+  when: apt_remove | length > 0
+
+##
+## Add
+##
 - name: "Apt : install"
   # TODO: remove this when GitHub actions updates their Ubuntu runners to 25+
   ignore_errors: true
   register: base_packages_ignore_errors_register
   ansible.builtin.apt:
     name: "{{ apt_install }}"
+    state: present
     update_cache: true
+    cache_valid_time: 3600
+  when: apt_install | length > 0

@@ -18,21 +18,22 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os:
-          # - macos-latest
-          - ubuntu-latest
-          # - windows-latest
-        playbook:
-          - gui
-          - server
+        include:
+          - os: macos-latest
+            playbook: gui
+          - os: ubuntu-latest
+            playbook: gui
+          - os: ubuntu-latest
+            playbook: server
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
 
       - name: Install Ansible
-        run: |
-          python3 -m pip install --upgrade pip
-          pip3 install ansible
+        run: make setup
 
       - name: Run Ansible Playbook
         run: make local-${{ matrix.playbook }}
+        env:
+          PY_COLORS: 1
+          ANSIBLE_FORCE_COLOR: 1

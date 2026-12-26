@@ -1,16 +1,21 @@
+VENV := .venv
+PIP  := $(VENV)/bin/pip
+PY   := $(VENV)/bin/python
+
 # Help target
 .PHONY: help
 help:
 	@echo "Available targets:"
+	@echo "  setup                   - Setup venv and pip install dependencies"
+	@echo "  lint                    - Check playbook syntax locally"
+
+	@echo ""
 	@echo "  Docker Testing (Primary):"
 	@echo "    docker-build          - Build Ansible test image"
 	@echo "    docker-clean          - Remove Docker test image and cleanup"
 	@echo "    docker-playbook       - Run playbook: make docker-playbook PLAYBOOK=server.yml [ARGS='--check']"
 	@echo "    docker-shell          - Interactive shell in Ansible container"
 
-	@echo ""
-	@echo "  Lint/Test"
-	@echo "    syntax-check          - Check playbook syntax locally"
 	@echo ""
 	@echo "  Deploys:"
 	@echo "    local-gui             - Deploy gui to localhost"
@@ -53,7 +58,7 @@ docker-playbook: docker-build
 			ansible-test >/dev/null; \
 		echo "Waiting for systemd..."; \
 		timeout 30 sh -c 'until docker exec ansible-test systemctl is-system-running 2>/dev/null | grep -qE "running|degraded"; do sleep 1; done'; \
-		ansible-playbook -i ansible-test, -c docker -e ansible_user=root $(ARGS) $(PLAYBOOK)
+		$(VENV)/bin/ansible-playbook -i ansible-test, -c docker -e ansible_user=root $(ARGS) $(PLAYBOOK)
 
 # Interactive shell in the container
 .PHONY: docker-shell
@@ -77,21 +82,26 @@ docker-shell: docker-build
 # =============================================================================
 # lint/test
 # =============================================================================
-.PHONY: syntax-check
-syntax-check:
-	ansible-playbook --syntax-check server.yml gui.yml
+.PHONY: lint
+lint:
+	$(VENV)/bin/ansible-playbook --syntax-check server.yml gui.yml
 
 # =============================================================================
 # Runs
 # =============================================================================
 .PHONY: local-gui
 local-gui:
-	ansible-playbook --connection=local --inventory localhost, gui.yml
+	$(VENV)/bin/ansible-playbook $(ARGS) --connection=local --inventory localhost, gui.yml
 
 .PHONY: local-server
 local-server:
-	ansible-playbook --connection=local --inventory localhost, server.yml
+	$(VENV)/bin/ansible-playbook $(ARGS) --connection=local --inventory localhost, server.yml
 
 .PHONY: server
 server:
-	ansible-playbook -i inventory server.yml --limit server # --check --diff
+	$(VENV)/bin/ansible-playbook -i inventory server.yml --limit server # --check --diff
+
+.PHONY: setup
+setup:
+	python3 -m venv $(VENV)
+	$(PIP) install -r requirements.txt

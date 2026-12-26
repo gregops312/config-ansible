@@ -11,31 +11,32 @@ ENV PYTHONUNBUFFERED=1
 
 # Install system dependencies
 RUN apt-get update -y && \
-    apt-get install -y \
-        ansible \
-        ansible-lint \
-        curl \
-        git \
-        openssh-client \
-        python3 \
-        python3-pip \
-        python3-venv \
-        python3-apt \
-        rsync \
-        sudo \
-        systemd \
-        systemd-sysv \
-        sshpass
+  apt-get install -y \
+  ansible \
+  ansible-lint \
+  curl \
+  git \
+  make \
+  openssh-client \
+  python3 \
+  python3-pip \
+  python3-venv \
+  python3-apt \
+  rsync \
+  sudo \
+  systemd \
+  systemd-sysv \
+  sshpass
 
 # Remove unnecessary systemd units that cause issues in containers
 RUN rm -f /lib/systemd/system/multi-user.target.wants/* \
-    /etc/systemd/system/*.wants/* \
-    /lib/systemd/system/local-fs.target.wants/* \
-    /lib/systemd/system/sockets.target.wants/*udev*
+  /etc/systemd/system/*.wants/* \
+  /lib/systemd/system/local-fs.target.wants/* \
+  /lib/systemd/system/sockets.target.wants/*udev*
 
 # Create ansible user with sudo privileges
 RUN useradd -m -s /bin/bash ansible && \
-    echo 'ansible ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
+  echo 'ansible ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
 
 # Set working directory
 WORKDIR /ansible
@@ -46,7 +47,7 @@ RUN mkdir -p /data /tmp/ansible
 # Verify installation (as ansible user)
 USER ansible
 RUN ansible --version && \
-    ansible-lint --version
+  ansible-lint --version
 
 # Switch back to root for systemd init (required for Docker-in-Docker)
 USER root
