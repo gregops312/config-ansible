@@ -5,9 +5,7 @@ Contains Ansible roles for automating system configuration across Linux and macO
 ## Setup
 
 ```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
+make setup
 ```
 
 ## References

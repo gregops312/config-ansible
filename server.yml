@@ -6,4 +6,3 @@
   roles:
     - base_packages
     - docker
-    - ollama

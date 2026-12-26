@@ -1,1 +1,9 @@
-# TODO: stub for MACOSX
+---
+# - name: Ensure Docker is Installed
+#   ansible.builtin.stat:
+#     path: /opt/homebrew/bin/brew
+#   register: base_packages_homebrew_exists
+
+- name: Print install info
+  ansible.builtin.debug:
+    msg: "Installation instructions here: https://docs.docker.com/get-docker/desktop/"

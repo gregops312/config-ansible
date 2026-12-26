@@ -22,45 +22,21 @@ apt_install:
   - xclip
   - zsh
 
-apt_remove:
+apt_remove: []
 
-brew_cask_install_pkgs:
-  # - adoptopenjdk
-  - brave-browser
-  - docker
-  - google-cloud-sdk
-  - google-drive
-  - karabiner-elements
-  - logitech-g-hub
-  - logitech-options
-  - protonvpn
-  - slack
-  - spectacle
-  - steam
-  - vagrant
-  - virtualbox
-  - visual-studio-code
-  - vlc
-  - wireshark
-  - zoom
+##
+## Brew
+##
+brew_remove_casks: []
+brew_remove_pkgs: []
 
-brew_cask_remove_pkgs:
-  - dbeaver-community
-  - iterm2
-  - joplin
-  - lens
-  - microsoft-remote-desktop
-  - opencpn
-  - plex
-  - signal
-  - stellarium
-  - thunderbird
-  - ytmdesktop-youtube-music
-
+##
+## Brew installs
+##
+brew_install_casks: []
 brew_install_pkgs:
   - ansible
   - awscli
-  - azure-cli
   - bash
   - coreutils
   - starship
@@ -74,14 +50,60 @@ brew_install_pkgs:
   - watch
   - wget
 
-brew_remove_pkgs:
-  - influxdb-cli
-  - influxdb@1
-  - kafka
-  - kapacitor
-  - zookeeper
+# brew_cask_install_pkgs:
+#   # - adoptopenjdk
+#   - brave-browser
+#   - docker
+#   - google-cloud-sdk
+#   - google-drive
+#   - karabiner-elements
+#   - logitech-g-hub
+#   - logitech-options
+#   - protonvpn
+#   # #- spectacle
+#   # - steam
+#   - vagrant
+#   - virtualbox
+#   - visual-studio-code
+#   - vlc
+#   - wireshark
+#   - zoom
 
-server:
-  backup_dir: /backups
-  base_dir: /services
-  timezone: "America/Chicago"
+# brew_cask_remove_pkgs:
+#   - dbeaver-community
+#   - iterm2
+#   - joplin
+#   - lens
+#   - microsoft-remote-desktop
+#   - opencpn
+#   - plex
+#   - signal
+#   - stellarium
+#   - thunderbird
+#   - ytmdesktop-youtube-music
+
+# brew install derailed/k9s/k9s
+
+# brew_remove_pkgs:
+#   - influxdb-cli
+#   - influxdb@1
+#   - kafka
+#   - kapacitor
+#   - zookeeper
+
+# backups:
+#   enabled: true
+#   retention_days: 7
+
+# server:
+#   backup_dir: /backups
+#   base_dir: /services
+#   timezone: America/Chicago
+
+# docker:
+#   restart: unless-stopped
+#   envs:
+#     TZ: America/Chicago
+#   labels:
+#     - traefik.enable=true
+#     - traefik.http.routers.wyze.tls=true

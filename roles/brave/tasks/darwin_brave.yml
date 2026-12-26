@@ -1,0 +1,7 @@
+---
+- name: "Install : cask"
+  become: false
+  community.general.homebrew_cask:
+    name: "brave-browser"
+    state: present
+    update_homebrew: true

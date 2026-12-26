@@ -1,4 +1,4 @@
-minimum_pre_commit_version: '3.2.0'
+minimum_pre_commit_version: "3.2.0"
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -21,6 +21,6 @@ repos:
 
   # Ansible
   - repo: https://github.com/ansible-community/ansible-lint.git
-    rev: v25.8.1
+    rev: v26.11.1
     hooks:
       - id: ansible-lint
